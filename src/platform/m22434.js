@@ -21,6 +21,7 @@ let d = 'aef3a907-801a-42b5-8b78-dc643b4a1f36',
     floral: `${h}/floral.webp`,
     temple: `${h}/temple.webp`,
     landscape: `${h}/landscape.webp`,
+    logo: `${h}/ht-logo.png`,
   },
   f = '2027-01-17T20:00:00+05:30',
   m = Date.parse(f),
@@ -606,15 +607,15 @@ function Q() {
     children: [
       (0, n.jsx)('div', {
         className: 'aa-halo',
-        style: { left: '30%', top: '0%', width: '40%', height: '21%' },
+        style: { left: '33%', top: '0%', width: '34%', height: '22%' },
       }),
       (0, n.jsx)('div', {
         className: 'aa-glint',
         style: {
-          left: '35.53%',
-          top: '3.84%',
-          width: '28.82%',
-          height: '13.87%',
+          left: '38.89%',
+          top: '2.21%',
+          width: '22.11%',
+          height: '17.77%',
           WebkitMaskImage: a,
           maskImage: a,
         },
@@ -886,32 +887,12 @@ function ai({ onBegin: a, onDone: e }) {
             (0, n.jsxs)('div', {
               className: 'aa-pocket-copy',
               children: [
-                (0, n.jsxs)('p', {
+                (0, n.jsx)('img', {
                   className: 'aa-cin',
-                  style: {
-                    ...$(1.1),
-                    fontFamily: j,
-                    fontWeight: 300,
-                    fontSize: w(15),
-                    color: u,
-                    margin: 0,
-                    lineHeight: 1.05,
-                    letterSpacing: '.04em',
-                  },
-                  children: [
-                    'H',
-                    (0, n.jsx)('span', {
-                      style: {
-                        fontStyle: 'italic',
-                        fontSize: '.5em',
-                        color: rose,
-                        margin: '0 .28em',
-                        verticalAlign: '.32em',
-                      },
-                      children: '&',
-                    }),
-                    'T',
-                  ],
+                  src: p.logo,
+                  alt: 'HT',
+                  draggable: !1,
+                  style: { ...$(1.1), display: 'block', width: w(40), height: w(40), margin: `${w(-3)} auto ${w(-2)}` },
                 }),
                 (0, n.jsx)('div', {
                   className: 'aa-cin',
@@ -1242,7 +1223,7 @@ function as({ onReveal: a }) {
     role: 'button',
     tabIndex: 0,
     'aria-label': o
-      ? 'Saturday, 28 November 2026 at 12:15 PM'
+      ? 'Sunday, 17 January 2027 at 8:00 PM'
       : 'Scratch the gold to reveal the date — or press Enter',
     onKeyDown: (a) => {
       o || ('Enter' !== a.key && ' ' !== a.key) || (a.preventDefault(), m())
@@ -1252,7 +1233,7 @@ function as({ onReveal: a }) {
         className: `aa-dateblock${o ? ' on' : ''}`,
         'aria-hidden': !o,
         children: [
-          (0, n.jsx)('p', { style: S(3.7, 0.5, u), children: 'November' }),
+          (0, n.jsx)('p', { style: S(3.7, 0.5, u), children: 'January' }),
           (0, n.jsx)('p', {
             className: 'aa-foiltext',
             style: {
@@ -1262,11 +1243,11 @@ function as({ onReveal: a }) {
               lineHeight: 0.95,
               margin: `${w(0.4)} 0 ${w(0.2)}`,
             },
-            children: '28',
+            children: '17',
           }),
-          (0, n.jsx)('p', { style: S(3.7, 0.5, u), children: '2026' }),
+          (0, n.jsx)('p', { style: S(3.7, 0.5, u), children: '2027' }),
           (0, n.jsx)(G, { w: 11, gap: 1.8, animate: !1 }),
-          (0, n.jsx)('p', { style: S(3, 0.42, y), children: 'Saturday' }),
+          (0, n.jsx)('p', { style: S(3, 0.42, y), children: 'Sunday' }),
           (0, n.jsx)('p', {
             style: {
               fontFamily: j,
@@ -1277,7 +1258,7 @@ function as({ onReveal: a }) {
               color: u,
               margin: `${w(0.4)} 0 0`,
             },
-            children: '12:15 PM',
+            children: '8:00 PM',
           }),
         ],
       }),
@@ -1811,6 +1792,13 @@ let ap =
   ),
   r)
 function af({ delay: a }) {
+  return (0, n.jsx)('img', {
+    className: 'aa-r',
+    src: p.logo,
+    alt: 'HT',
+    draggable: !1,
+    style: { ...$(a), display: 'block', width: w(46), height: w(46) },
+  })
   let e = (e) =>
     (0, n.jsxs)('g', {
       transform: e ? 'translate(120 0) scale(-1 1)' : void 0,
@@ -1960,7 +1948,7 @@ export default function () {
     }, []),
     d = (0, s.useCallback)(() => e(!0), [])
   return (0, n.jsx)(o.default, {
-    src: '/audio/din-shagna-da.mp3',
+    src: '/audio/tuu.mp3',
     children: (0, n.jsxs)('div', {
       className: 'aa-root',
       children: [
@@ -2069,45 +2057,49 @@ export default function () {
               label: 'The engagement date',
               eager: !0,
               children: (0, n.jsxs)(J, {
-                top: 17,
-                bottom: 13,
+                top: 20,
+                bottom: 16,
                 children: [
-                  (0, n.jsx)(B, { size: 3, track: 0.46, color: x, delay: 0.1, children: 'Save the Date' }),
-                  (0, n.jsx)(G, { w: 16, delay: 0.4, gap: 2.4 }),
-                  (0, n.jsx)(B, { size: 3.2, track: 0.42, color: y, delay: 0.6, children: 'Sunday' }),
-                  (0, n.jsx)(H, { text: '17', size: 19, weight: 300, track: 0.04, delay: 0.9, style: { lineHeight: 1.05 } }),
-                  (0, n.jsx)(B, { size: 3.6, track: 0.42, color: u, delay: 1.3, children: 'January 2027' }),
-                  (0, n.jsx)(G, { w: 12, delay: 1.6, gap: 2.4 }),
-                  (0, n.jsx)(B, { size: 2.6, track: 0.42, color: x, delay: 1.8, children: 'Ring Ceremony' }),
-                  (0, n.jsx)(O, {
-                    size: 5,
-                    delay: 2,
-                    color: u,
-                    style: { marginTop: w(0.4) },
-                    children: '8:00 PM onwards',
-                  }),
+                  (0, n.jsx)(B, { size: 3, track: 0.46, color: x, delay: 0.1, children: 'The Engagement' }),
+                  (0, n.jsx)(G, { w: 16, delay: 0.4, gap: 2.6 }),
+                  (0, n.jsx)(as, { onReveal: () => i(!0) }),
                   (0, n.jsx)('div', {
-                    className: 'aa-r',
-                    style: { ...$(2.4), marginTop: w(4) },
-                    children: (0, n.jsx)(al, {}),
-                  }),
-                  (0, n.jsx)('div', {
-                    className: 'aa-r',
-                    style: { ...$(2.7), marginTop: w(3) },
-                    children: (0, n.jsx)(c.AddToCalendar, {
-                      event: g,
-                      fileName: 'himanshu-tanusha-engagement',
-                      accent: x,
-                      color: x,
-                      bg: 'rgba(250,244,235,.7)',
-                      label: 'Add to calendar',
-                      style: {
-                        fontFamily: j,
-                        fontWeight: 600,
-                        fontSize: w(2.9),
-                        letterSpacing: '.2em',
-                      },
-                    }),
+                    style: {
+                      minHeight: w(25),
+                      marginTop: w(3.4),
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                    },
+                    children: t
+                      ? (0, n.jsxs)(n.Fragment, {
+                          children: [
+                            (0, n.jsx)(al, {}),
+                            (0, n.jsx)('div', {
+                              className: 'aa-fadein',
+                              style: { ...$(0.5), marginTop: w(2.6) },
+                              children: (0, n.jsx)(c.AddToCalendar, {
+                                event: g,
+                                fileName: 'himanshu-tanusha-engagement',
+                                accent: x,
+                                color: x,
+                                bg: 'rgba(250,244,235,.7)',
+                                label: 'Add to calendar',
+                                style: {
+                                  fontFamily: j,
+                                  fontWeight: 600,
+                                  fontSize: w(2.9),
+                                  letterSpacing: '.2em',
+                                },
+                              }),
+                            }),
+                          ],
+                        })
+                      : (0, n.jsx)(O, {
+                          size: 4,
+                          delay: 1.1,
+                          children: 'Scratch the gold to reveal our day',
+                        }),
                   }),
                 ],
               }),
