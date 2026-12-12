@@ -24,7 +24,6 @@ let d = 'aef3a907-801a-42b5-8b78-dc643b4a1f36',
     logo: `${h}/ht-logo.png`,
     coupleFull: `${h}/couple-full.webp`,
     couple1: `${h}/couple-1.webp`,
-    couple2: `${h}/couple-2.webp`,
     couple3: `${h}/couple-3.webp`,
   },
   f = '2027-01-17T20:00:00+05:30',
@@ -2294,12 +2293,9 @@ export default function () {
                   (0, n.jsx)(X, { size: 8.6, delay: 0.4, children: 'Moments' }),
                   (0, n.jsx)(G, { w: 14, delay: 0.8, gap: 2.4 }),
                   (0, n.jsx)(PH, { src: p.couple1, pos: 'center 30%', w: 80, h: 53, delay: 1, radius: w(2.2), inner: w(1.1) }),
-                  (0, n.jsxs)('div', {
-                    style: { display: 'flex', justifyContent: 'center', gap: w(4), marginTop: w(4) },
-                    children: [
-                      (0, n.jsx)(PH, { src: p.couple2, pos: 'center 4%', w: 38, h: 50, delay: 1.4, radius: `${w(19.0)} ${w(19.0)} ${w(1.6)} ${w(1.6)}`, inner: `${w(17.9)} ${w(17.9)} ${w(0.5)} ${w(0.5)}` }),
-                      (0, n.jsx)(PH, { src: p.couple3, pos: 'center 4%', w: 38, h: 50, delay: 1.8, radius: `${w(19.0)} ${w(19.0)} ${w(1.6)} ${w(1.6)}`, inner: `${w(17.9)} ${w(17.9)} ${w(0.5)} ${w(0.5)}` }),
-                    ],
+                  (0, n.jsx)('div', {
+                    style: { marginTop: w(4) },
+                    children: (0, n.jsx)(PH, { src: p.couple3, pos: 'center 16%', w: 80, h: 53, delay: 1.4, radius: w(2.2), inner: w(1.1) }),
                   }),
                 ],
               }),
