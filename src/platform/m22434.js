@@ -1749,10 +1749,23 @@ function PH({ src: a, pos: e, w: t, h: i, delay: r, radius: o, inner: i2, captio
 function SW({ items: a, delay: d }) {
   let r = (0, s.useRef)(null),
     [t, i] = (0, s.useState)(0),
+    hold = (0, s.useRef)(0),
     go = (e) => {
       let el = r.current
       el && el.scrollTo({ left: e * el.clientWidth, behavior: 'smooth' })
+    },
+    touch = () => {
+      hold.current = Date.now()
     }
+  ;(0, s.useEffect)(() => {
+    let e = window.setInterval(() => {
+      let el = r.current
+      if (!el || document.hidden || Date.now() - hold.current < 4000) return
+      let o = Math.round(el.scrollLeft / Math.max(1, el.clientWidth))
+      go((o + 1) % a.length)
+    }, 2000)
+    return () => window.clearInterval(e)
+  }, [a.length])
   return (0, n.jsxs)('div', {
     className: 'aa-r',
     style: { ...$(d), width: w(82), textAlign: 'center' },
@@ -1770,6 +1783,9 @@ function SW({ items: a, delay: d }) {
           className: 'aa-swipe',
           role: 'region',
           'aria-label': 'Photo gallery, swipe for more',
+          onPointerDown: touch,
+          onTouchStart: touch,
+          onWheel: touch,
           onScroll: (e) => {
             let el = e.currentTarget
             i(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)))
@@ -1798,7 +1814,7 @@ function SW({ items: a, delay: d }) {
             {
               type: 'button',
               'aria-label': `Show photo ${o + 1}`,
-              onClick: () => go(o),
+              onClick: () => (touch(), go(o)),
               style: {
                 width: o === t ? w(6) : w(2.2),
                 height: w(2.2),
@@ -1816,7 +1832,7 @@ function SW({ items: a, delay: d }) {
       }),
       (0, n.jsx)('p', {
         style: { fontFamily: j, fontStyle: 'italic', fontSize: w(3.6), color: y, margin: `${w(1.6)} 0 0` },
-        children: t < a.length - 1 ? 'Swipe left for more  ‹ ‹' : 'Swipe back  › ›',
+        children: 'Swipe for more  ‹ ›',
       }),
     ],
   })
