@@ -24,6 +24,7 @@ let d = 'aef3a907-801a-42b5-8b78-dc643b4a1f36',
     logo: `${h}/ht-logo.png`,
     coupleFull: `${h}/couple-full.webp`,
     couple1: `${h}/couple-1.webp`,
+    couple2: `${h}/couple-2.webp`,
     couple3: `${h}/couple-3.webp`,
   },
   f = '2027-01-17T20:00:00+05:30',
@@ -232,6 +233,11 @@ let N = (a) => Math.round(100 * a) / 100,
 @keyframes aa-sealb{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @keyframes aa-ring{0%{opacity:.9;transform:scale(.82)}100%{opacity:0;transform:scale(1.5)}}
 @keyframes aa-dust{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)))}}
+
+/* Swipe gallery */
+.aa-swipe{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.aa-swipe::-webkit-scrollbar{display:none}
+.aa-swipe img{flex:0 0 100%;width:100%;display:block;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always;user-select:none;-webkit-user-drag:none}
 
 /* Scratch-off date */
 .aa-scratch:focus-visible{outline:1px dashed ${b};outline-offset:10px}
@@ -1740,6 +1746,81 @@ function PH({ src: a, pos: e, w: t, h: i, delay: r, radius: o, inner: i2, captio
     ],
   })
 }
+function SW({ items: a, delay: d }) {
+  let r = (0, s.useRef)(null),
+    [t, i] = (0, s.useState)(0),
+    go = (e) => {
+      let el = r.current
+      el && el.scrollTo({ left: e * el.clientWidth, behavior: 'smooth' })
+    }
+  return (0, n.jsxs)('div', {
+    className: 'aa-r',
+    style: { ...$(d), width: w(82), textAlign: 'center' },
+    children: [
+      (0, n.jsx)('div', {
+        style: {
+          padding: w(1.1),
+          borderRadius: w(2.2),
+          background: 'rgba(250,244,235,.78)',
+          border: '1px solid rgba(160,124,69,.65)',
+          boxShadow: '0 10px 26px rgba(120,90,50,.22)',
+        },
+        children: (0, n.jsx)('div', {
+          ref: r,
+          className: 'aa-swipe',
+          role: 'region',
+          'aria-label': 'Photo gallery, swipe for more',
+          onScroll: (e) => {
+            let el = e.currentTarget
+            i(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)))
+          },
+          style: { borderRadius: w(1.1) },
+          children: a.map(([src, pos], e) =>
+            (0, n.jsx)(
+              'img',
+              {
+                src,
+                alt: `Himanshu and Tanusha, photo ${e + 1} of ${a.length}`,
+                draggable: !1,
+                loading: 'lazy',
+                style: { objectPosition: pos, height: w(110) },
+              },
+              e,
+            ),
+          ),
+        }),
+      }),
+      (0, n.jsx)('div', {
+        style: { display: 'flex', justifyContent: 'center', gap: w(2.2), marginTop: w(3) },
+        children: a.map((e, o) =>
+          (0, n.jsx)(
+            'button',
+            {
+              type: 'button',
+              'aria-label': `Show photo ${o + 1}`,
+              onClick: () => go(o),
+              style: {
+                width: o === t ? w(6) : w(2.2),
+                height: w(2.2),
+                padding: 0,
+                border: 'none',
+                borderRadius: 99,
+                background: o === t ? rose : 'rgba(179,141,85,.45)',
+                transition: 'width .3s ease, background .3s ease',
+                cursor: 'pointer',
+              },
+            },
+            o,
+          ),
+        ),
+      }),
+      (0, n.jsx)('p', {
+        style: { fontFamily: j, fontStyle: 'italic', fontSize: w(3.6), color: y, margin: `${w(1.6)} 0 0` },
+        children: t < a.length - 1 ? 'Swipe left for more  ‹ ‹' : 'Swipe back  › ›',
+      }),
+    ],
+  })
+}
 function ah({ delay: a }) {
   return (0, n.jsxs)('svg', {
     viewBox: '0 0 200 34',
@@ -2292,10 +2373,13 @@ export default function () {
                   (0, n.jsx)(B, { size: 3, track: 0.5, delay: 0.1, children: 'Our Beautiful' }),
                   (0, n.jsx)(X, { size: 8.6, delay: 0.4, children: 'Moments' }),
                   (0, n.jsx)(G, { w: 14, delay: 0.8, gap: 2.4 }),
-                  (0, n.jsx)(PH, { src: p.couple1, pos: 'center 30%', w: 80, h: 53, delay: 1, radius: w(2.2), inner: w(1.1) }),
-                  (0, n.jsx)('div', {
-                    style: { marginTop: w(4) },
-                    children: (0, n.jsx)(PH, { src: p.couple3, pos: 'center 16%', w: 80, h: 53, delay: 1.4, radius: w(2.2), inner: w(1.1) }),
+                  (0, n.jsx)(SW, {
+                    delay: 1,
+                    items: [
+                      [p.couple1, '54% center'],
+                      [p.couple2, 'center 12%'],
+                      [p.couple3, 'center 12%'],
+                    ],
                   }),
                 ],
               }),
