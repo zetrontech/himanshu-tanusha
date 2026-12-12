@@ -22,6 +22,10 @@ let d = 'aef3a907-801a-42b5-8b78-dc643b4a1f36',
     temple: `${h}/temple.webp`,
     landscape: `${h}/landscape.webp`,
     logo: `${h}/ht-logo.png`,
+    coupleFull: `${h}/couple-full.webp`,
+    couple1: `${h}/couple-1.webp`,
+    couple2: `${h}/couple-2.webp`,
+    couple3: `${h}/couple-3.webp`,
   },
   f = '2027-01-17T20:00:00+05:30',
   m = Date.parse(f),
@@ -1702,6 +1706,41 @@ function ad() {
     ],
   })
 }
+function PH({ src: a, pos: e, w: t, h: i, delay: r, radius: o, inner: i2, caption: l }) {
+  return (0, n.jsxs)('div', {
+    className: 'aa-r',
+    style: { ...$(r), width: w(t), textAlign: 'center' },
+    children: [
+      (0, n.jsx)('div', {
+        style: {
+          padding: w(1.1),
+          borderRadius: o,
+          background: 'rgba(250,244,235,.78)',
+          border: '1px solid rgba(160,124,69,.65)',
+          boxShadow: '0 10px 26px rgba(120,90,50,.22)',
+        },
+        children: (0, n.jsx)('img', {
+          src: a,
+          alt: l || '',
+          draggable: !1,
+          style: {
+            display: 'block',
+            width: '100%',
+            height: w(i),
+            objectFit: 'cover',
+            objectPosition: e,
+            borderRadius: i2,
+          },
+        }),
+      }),
+      l &&
+        (0, n.jsx)('p', {
+          style: { fontFamily: k, fontSize: w(5.6), color: b, margin: `${w(1.2)} 0 0`, lineHeight: 1.1 },
+          children: l,
+        }),
+    ],
+  })
+}
 function ah({ delay: a }) {
   return (0, n.jsxs)('svg', {
     viewBox: '0 0 200 34',
@@ -2002,6 +2041,22 @@ export default function () {
               }),
             }),
             (0, n.jsx)(q, {
+              id: 'aa-couple',
+              art: p.floral,
+              label: 'The couple',
+              children: (0, n.jsxs)(J, {
+                top: 11,
+                bottom: 9,
+                wash: !0,
+                children: [
+                  (0, n.jsx)(B, { size: 3, track: 0.5, delay: 0.1, children: 'Two Hearts' }),
+                  (0, n.jsx)(X, { size: 8.6, delay: 0.4, children: 'One Journey' }),
+                  (0, n.jsx)(G, { w: 14, delay: 0.8, gap: 2.4 }),
+                  (0, n.jsx)(PH, { src: p.coupleFull, pos: 'center 40%', w: 60, h: 88, delay: 1, radius: `${w(30.0)} ${w(30.0)} ${w(1.6)} ${w(1.6)}`, inner: `${w(28.9)} ${w(28.9)} ${w(0.5)} ${w(0.5)}`, caption: 'Himanshu & Tanusha' }),
+                ],
+              }),
+            }),
+            (0, n.jsx)(q, {
               id: 'aa-family',
               art: p.floral,
               label: 'With blessings and love',
@@ -2222,6 +2277,30 @@ export default function () {
                       a,
                     ),
                   ),
+                ],
+              }),
+            }),
+            (0, n.jsx)(q, {
+              id: 'aa-moments',
+              art: p.floral,
+              flip: 'y',
+              label: 'Moments',
+              children: (0, n.jsxs)(J, {
+                top: 12,
+                bottom: 10,
+                wash: !0,
+                children: [
+                  (0, n.jsx)(B, { size: 3, track: 0.5, delay: 0.1, children: 'Our Beautiful' }),
+                  (0, n.jsx)(X, { size: 8.6, delay: 0.4, children: 'Moments' }),
+                  (0, n.jsx)(G, { w: 14, delay: 0.8, gap: 2.4 }),
+                  (0, n.jsx)(PH, { src: p.couple1, pos: 'center 30%', w: 80, h: 53, delay: 1, radius: w(2.2), inner: w(1.1) }),
+                  (0, n.jsxs)('div', {
+                    style: { display: 'flex', justifyContent: 'center', gap: w(4), marginTop: w(4) },
+                    children: [
+                      (0, n.jsx)(PH, { src: p.couple2, pos: 'center 4%', w: 38, h: 50, delay: 1.4, radius: `${w(19.0)} ${w(19.0)} ${w(1.6)} ${w(1.6)}`, inner: `${w(17.9)} ${w(17.9)} ${w(0.5)} ${w(0.5)}` }),
+                      (0, n.jsx)(PH, { src: p.couple3, pos: 'center 4%', w: 38, h: 50, delay: 1.8, radius: `${w(19.0)} ${w(19.0)} ${w(1.6)} ${w(1.6)}`, inner: `${w(17.9)} ${w(17.9)} ${w(0.5)} ${w(0.5)}` }),
+                    ],
+                  }),
                 ],
               }),
             }),
